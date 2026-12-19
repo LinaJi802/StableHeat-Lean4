@@ -1,0 +1,17 @@
+.lake/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.trace
+manuscript/
+reports/
+*.tex
+*.pdf
+*.zip
+*.log
+*.aux
+*.html
+.env
+.env.*
+.DS_Store
