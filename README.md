@@ -2,7 +2,19 @@
 
 本工程用 Lean 形式化了稳定分枝随机热方程的解、路径唯一性和非唯一性。核心定理见 [Theorem12](checks/Specification.lean#L141)，合并证明见 [Manuscript.checked](checks/Checked.lean#L13)。
 
-## 新版定理 1.2
+## 12 月 22 日修订稿
+
+[Stable1222.lean](Stable1222.lean#L70) 中的 `theorem12_and_remark13` 将路径唯一性、非零初值的分离、零解、临界值唯一性和谱方程合在同一声明中，并证明
+
+$$
+1.91668358684080516 < \alpha_c < 1.91668358684080517.
+$$
+
+新增证明还包括 [公式 (2.4a) 的加权条件一阶矩](Weighted1222.lean#L324)、[命题 2.14 的端点谱与唯一根](Analytic1222.lean)、[备注 2.15 的归一化](Gaussian1222.lean) 和 [命题 3.1 的一致误差估计](StepUniform1222.lean)。旧稿命题 2.14 的数值证书在本版对应附录 A.1。
+
+在仓库根目录执行 `python3 check1222.py --source` 可检查源码，执行 `python3 check1222.py --jobs 1` 可按原模块边界构建并检查增补证明。两者都可在没有 TeX 的环境中运行。本次验证采用分批构建，具体命令、原稿的可选比对及尚未形式化的部分见 [12 月 22 日版复核说明](README-1222.md)。
+
+## 弱解定义与定理 1.2 的基础证明
 
 [RevisedConsistency.lean](RevisedConsistency.lean) 包含 17 项补充证明。新版要求初值几乎必然成立，使用左极限密度和 Schwartz 测试函数。两版定义在同一概率空间、滤过和噪声下等价，转换时保留原测度过程和可预测密度。
 
@@ -17,7 +29,7 @@
 
 [新版命题 3.1 第 3 步](AlphaStableStep3.lean) · [极大估计的陈述](checks/SameDataStatement.lean) · [系数 4 的证明](checks/SameDataUpper.lean) · [系数 1 的反例](checks/SameDataLower.lean)
 
-## 运行
+## 运行基础工程
 
 在 Linux 或 macOS 上安装 Git、Bash、Python 3.10 或更高版本以及 [elan](https://github.com/leanprover/elan)。在仓库根目录执行以下命令。
 
@@ -47,7 +59,7 @@ bash check-revision.sh
 
 ## 可选的原稿核对
 
-本仓库不包含 TeX、PDF 或编译缓存。以上命令均无需论文。保留原始 [verify.sh](verify.sh) 和 [sources.sha256](sources.sha256)，方便持有两份对应原文件的人在本地比对公式、段落与表 1。只有运行这项额外核对时才需将两份文件放到下列位置。
+本仓库不包含 TeX、PDF 或编译缓存。上述 Lean 检查均无需论文。12 月 22 日版的原稿核对见 [可选的手稿比对](README-1222.md#可选的手稿比对)。保留原始 [verify.sh](verify.sh) 和 [sources.sha256](sources.sha256)，方便持有两份早期原文件的人在本地比对公式、段落与表 1。运行早期原稿核对时才需将两份文件放到下列位置。
 
 ```text
 manuscript/m12.15_lean.tex
